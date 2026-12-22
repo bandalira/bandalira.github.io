@@ -6,36 +6,61 @@
 
     {% if sponsors.length %}
       <div class="sponsors-marquee">
-        <div class="sponsors-track" role="list">
+        <ul class="sponsors-track" role="list">
           {% for sponsor in sponsors %}
-            <a
-              class="sponsor-card"
-              role="listitem"
-              {% if sponsor.url %}href="{{ sponsor.url }}{% if "?" in sponsor.url %}&{% else %}?{% endif %}utm_source=lira.gal&utm_medium=referral&utm_campaign=sponsors" target="_blank" rel="noopener noreferrer"{% endif %}
-              aria-label="{{ sponsor.name }}{% if sponsor.url %} (abre nunha nova xanela){% endif %}">
-              {% if sponsor.logo %}
-                <img src="{{ sponsor.logo }}" alt="{{ sponsor.alt or sponsor.name }}" loading="lazy">
+            <li class="sponsor-item">
+              {% if sponsor.url %}
+                <a
+                  class="sponsor-card"
+                  href="{{ sponsor.url }}{% if "?" in sponsor.url %}&{% else %}?{% endif %}utm_source=lira.gal&utm_medium=referral&utm_campaign=sponsors"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="{{ sponsor.name }} (abre nunha nova xanela)">
+                  {% if sponsor.logo %}
+                    <img src="{{ sponsor.logo }}" alt="{{ sponsor.alt or sponsor.name }}" loading="lazy">
+                  {% else %}
+                    <span class="sponsor-name">{{ sponsor.name }}</span>
+                  {% endif %}
+                </a>
               {% else %}
-                <span class="sponsor-name">{{ sponsor.name }}</span>
+                <div class="sponsor-card">
+                  {% if sponsor.logo %}
+                    <img src="{{ sponsor.logo }}" alt="{{ sponsor.alt or sponsor.name }}" loading="lazy">
+                  {% else %}
+                    <span class="sponsor-name">{{ sponsor.name }}</span>
+                  {% endif %}
+                </div>
               {% endif %}
-            </a>
+            </li>
           {% endfor %}
           <!-- Duplicado para crear o efecto de scroll infinito continuo -->
           {% for sponsor in sponsors %}
-            <a
-              class="sponsor-card"
-              role="none"
-              aria-hidden="true"
-              tabindex="-1"
-              {% if sponsor.url %}href="{{ sponsor.url }}{% if "?" in sponsor.url %}&{% else %}?{% endif %}utm_source=lira.gal&utm_medium=referral&utm_campaign=sponsors" target="_blank" rel="noopener noreferrer"{% endif %}>
-              {% if sponsor.logo %}
-                <img src="{{ sponsor.logo }}" alt="{{ sponsor.alt or sponsor.name }}" loading="lazy">
+            <li class="sponsor-item" aria-hidden="true">
+              {% if sponsor.url %}
+                <a
+                  class="sponsor-card"
+                  tabindex="-1"
+                  href="{{ sponsor.url }}{% if "?" in sponsor.url %}&{% else %}?{% endif %}utm_source=lira.gal&utm_medium=referral&utm_campaign=sponsors"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  {% if sponsor.logo %}
+                    <img src="{{ sponsor.logo }}" alt="{{ sponsor.alt or sponsor.name }}" loading="lazy">
+                  {% else %}
+                    <span class="sponsor-name">{{ sponsor.name }}</span>
+                  {% endif %}
+                </a>
               {% else %}
-                <span class="sponsor-name">{{ sponsor.name }}</span>
+                <div class="sponsor-card">
+                  {% if sponsor.logo %}
+                    <img src="{{ sponsor.logo }}" alt="{{ sponsor.alt or sponsor.name }}" loading="lazy">
+                  {% else %}
+                    <span class="sponsor-name">{{ sponsor.name }}</span>
+                  {% endif %}
+                </div>
               {% endif %}
-            </a>
+            </li>
           {% endfor %}
-        </div>
+        </ul>
       </div>
       <script>
       (function() {
@@ -43,10 +68,10 @@
         tracks.forEach(track => {
           if (track.dataset.shuffled) return;
           track.dataset.shuffled = 'true';
-          const cards = Array.from(track.querySelectorAll('.sponsor-card'));
-          const half = Math.floor(cards.length / 2);
+          const listItems = Array.from(track.querySelectorAll('.sponsor-item'));
+          const half = Math.floor(listItems.length / 2);
           if (half === 0) return;
-          const items = cards.slice(0, half);
+          const items = listItems.slice(0, half);
           
           for (let i = items.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
@@ -57,9 +82,12 @@
           items.forEach(item => track.appendChild(item));
           items.forEach(item => {
             const clone = item.cloneNode(true);
-            clone.setAttribute('role', 'none');
             clone.setAttribute('aria-hidden', 'true');
-            clone.setAttribute('tabindex', '-1');
+            const link = clone.querySelector('a');
+            if (link) {
+              link.setAttribute('tabindex', '-1');
+              link.removeAttribute('aria-label');
+            }
             track.appendChild(clone);
           });
         });
