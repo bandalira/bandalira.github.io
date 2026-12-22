@@ -1,0 +1,151 @@
+<script>
+  (function () {
+    const hasToolManager = typeof window.toolManager?.registerTool === 'function';
+    const hasModelContext = typeof document.modelContext?.registerTool === 'function';
+    if (!hasToolManager && !hasModelContext) return;
+
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    window.addEventListener('pagehide', () => {
+      controller.abort();
+    }, { once: true });
+
+    function registerWebMcpTool(def) {
+      if (hasToolManager) {
+        return window.toolManager.registerTool({
+          name: def.name,
+          naturalLanguageProperties: {
+            title: def.title,
+            description: def.description,
+            inputSchema: def.inputSchema,
+            outputSchema: def.outputSchema,
+            annotations: def.annotations
+          },
+          execute: def.execute
+        }, { signal });
+      }
+
+      return document.modelContext.registerTool({
+        name: def.name,
+        title: def.title,
+        description: def.description,
+        inputSchema: def.inputSchema,
+        annotations: def.annotations,
+        execute: def.execute
+      }, { signal });
+    }
+
+    const emptyObjectSchema = {
+      type: 'object',
+      properties: {},
+      additionalProperties: false
+    };
+
+    const tools = [
+      {
+        name: 'get_band_info',
+        title: 'Get A Lira de Ribadavia information',
+        description: 'Returns official contact details, location, foundation year, and social links for A Lira de Ribadavia.',
+        inputSchema: emptyObjectSchema,
+        outputSchema: {
+          type: 'object',
+          properties: {
+            name: { type: 'string' },
+            founded: { type: 'integer' },
+            address: { type: 'string' },
+            email: { type: 'string' },
+            phone: { type: 'string' },
+            website: { type: 'string' },
+            social: {
+              type: 'object',
+              properties: {
+                instagram: { type: 'string' },
+                facebook: { type: 'string' },
+                youtube: { type: 'string' },
+                whatsapp: { type: 'string' }
+              }
+            }
+          },
+          required: ['name', 'founded', 'address', 'email', 'phone', 'website']
+        },
+        annotations: { readOnlyHint: true },
+        execute: async () => ({
+          name: 'A Lira de Ribadavia',
+          founded: 1840,
+          address: 'Rúa Redondela, s/n, 32400 Ribadavia, Ourense, España',
+          email: 'banda@lira.gal',
+          phone: '+34626658976',
+          website: 'https://lira.gal/',
+          social: {
+            instagram: 'https://www.instagram.com/bandalira/',
+            facebook: 'https://www.facebook.com/LiraRibadavia',
+            youtube: 'https://www.youtube.com/@LiraRibadavia',
+            whatsapp: 'https://wa.me/34626658976'
+          }
+        })
+      },
+      {
+        name: 'get_site_pages',
+        title: 'List lira.gal pages',
+        description: 'Returns the main pages available on the A Lira de Ribadavia website.',
+        inputSchema: emptyObjectSchema,
+        outputSchema: {
+          type: 'object',
+          properties: {
+            pages: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  title: { type: 'string' },
+                  url: { type: 'string' }
+                },
+                required: ['title', 'url']
+              }
+            }
+          },
+          required: ['pages']
+        },
+        annotations: { readOnlyHint: true },
+        execute: async () => ({
+          pages: [
+            { title: 'Inicio', url: 'https://lira.gal/' },
+            { title: 'Escola de Música', url: 'https://lira.gal/escola/' },
+            { title: 'Historia', url: 'https://lira.gal/historia/' },
+            { title: 'Aviso Legal', url: 'https://lira.gal/aviso-legal/' },
+            { title: 'Política de Privacidade', url: 'https://lira.gal/politica-privacidade/' },
+            { title: 'Política de Cookies', url: 'https://lira.gal/politica-cookies/' }
+          ]
+        })
+      }
+    ];
+
+    if (document.getElementById('formulario')) {
+      tools.push({
+        name: 'open_membership_form',
+        title: 'Open membership and collaboration form',
+        description: 'Expands the membership and collaboration form section on the homepage.',
+        inputSchema: emptyObjectSchema,
+        outputSchema: {
+          type: 'object',
+          properties: {
+            opened: { type: 'boolean' }
+          },
+          required: ['opened']
+        },
+        annotations: { readOnlyHint: false, idempotentHint: true },
+        execute: async () => {
+          const formSection = document.getElementById('formulario');
+          if (!formSection || typeof window.bootstrap?.Collapse !== 'function') {
+            return { opened: false };
+          }
+          window.bootstrap.Collapse.getOrCreateInstance(formSection, { toggle: false }).show();
+          return { opened: true };
+        }
+      });
+    }
+
+    Promise.allSettled(tools.map(registerWebMcpTool));
+  })();
+</script>

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "lira-info",
+      "type": "skill-md",
+      "description": "Information about A Lira de Ribadavia, its music school, history since 1840, membership/donations, and contact details.",
+      "url": "https://lira.gal/.well-known/agent-skills/lira-info/SKILL.md",
+      "digest": "sha256:cae9eada55fccef98e497fc1fc9f35bde3867e9d458f7634ec7eb7ea96942851"
+    }
+  ]
+}

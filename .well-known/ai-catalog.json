@@ -1,0 +1,51 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "name": "A Lira de Ribadavia",
+    "url": "https://lira.gal"
+  },
+  "entries": [
+    {
+      "id": "urn:air:lira.gal:website:webpage",
+      "type": "text/html",
+      "url": "https://lira.gal/",
+      "displayName": "A Lira de Ribadavia — Sitio web oficial",
+      "representativeQueries": [
+        "Banda de música A Lira de Ribadavia",
+        "Como facerse socio ou colaborar coa Lira de Ribadavia",
+        "Contacto da banda de música de Ribadavia"
+      ]
+    },
+    {
+      "id": "urn:air:lira.gal:escola:webpage",
+      "type": "text/html",
+      "url": "https://lira.gal/escola/",
+      "displayName": "Escola de Música da Lira de Ribadavia",
+      "representativeQueries": [
+        "Escola de música Mestre Veneroni",
+        "Escola de música en Ribadavia",
+        "Clases de música e instrumentos na Lira de Ribadavia"
+      ]
+    },
+    {
+      "id": "urn:air:lira.gal:lira-info:skill",
+      "type": "text/markdown",
+      "url": "https://lira.gal/.well-known/agent-skills/lira-info/SKILL.md",
+      "displayName": "Lira de Ribadavia Agent Skill",
+      "representativeQueries": [
+        "Información estruturada sobre A Lira de Ribadavia",
+        "Páxinas e contacto de lira.gal"
+      ]
+    },
+    {
+      "id": "urn:air:lira.gal:api-catalog:linkset",
+      "type": "application/linkset+json",
+      "url": "https://lira.gal/.well-known/api-catalog",
+      "displayName": "API Catalog (RFC 9727)",
+      "representativeQueries": [
+        "Catálogo de recursos e documentación de lira.gal",
+        "RFC 9727 linkset de lira.gal"
+      ]
+    }
+  ]
+}

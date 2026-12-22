@@ -9,6 +9,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("web-app-manifest-192x192.png");
   eleventyConfig.addPassthroughCopy("web-app-manifest-512x512.png");
   eleventyConfig.addPassthroughCopy("logos");
+  eleventyConfig.addPassthroughCopy(".well-known");
+  eleventyConfig.ignores.add(".well-known/**/*.md");
 
   return {
     htmlTemplateEngine: "njk",

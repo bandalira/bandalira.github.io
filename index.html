@@ -42,6 +42,8 @@ sitemapChangefreq: "weekly"
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
+  <link rel="api-catalog" href="/.well-known/api-catalog" />
 
   <link rel="preload" href="/imaxe.jpg" as="image" fetchpriority="high" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
@@ -790,6 +792,7 @@ sitemapChangefreq: "weekly"
       });
     }
   </script>
+  {% include "webmcp.njk" %}
 </body>
 
 </html>

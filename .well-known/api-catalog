@@ -1,0 +1,19 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://lira.gal/",
+      "service-doc": [
+        {
+          "href": "https://lira.gal/.well-known/agent-skills/lira-info/SKILL.md",
+          "type": "text/markdown"
+        }
+      ],
+      "describedby": [
+        {
+          "href": "https://lira.gal/.well-known/ai-catalog.json",
+          "type": "application/ai-catalog+json"
+        }
+      ]
+    }
+  ]
+}
