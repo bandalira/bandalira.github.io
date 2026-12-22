@@ -1,50 +1,30 @@
 {
   "specVersion": "1.0",
   "host": {
-    "name": "A Lira de Ribadavia",
+    "displayName": "A Lira de Ribadavia",
     "url": "https://lira.gal"
   },
   "entries": [
     {
-      "id": "urn:air:lira.gal:website:webpage",
-      "type": "text/html",
-      "url": "https://lira.gal/",
-      "displayName": "A Lira de Ribadavia — Sitio web oficial",
+      "identifier": "urn:air:lira.gal:agent-skills:index",
+      "type": "application/agent-skills+json",
+      "url": "https://lira.gal/.well-known/agent-skills/index.json",
+      "displayName": "Índice de habilidades para axentes de A Lira de Ribadavia",
       "representativeQueries": [
         "Banda de música A Lira de Ribadavia",
-        "Como facerse socio ou colaborar coa Lira de Ribadavia",
-        "Contacto da banda de música de Ribadavia"
+        "Escola de música Mestre Veneroni en Ribadavia",
+        "Contacto e información oficial de lira.gal"
       ]
     },
     {
-      "id": "urn:air:lira.gal:escola:webpage",
-      "type": "text/html",
-      "url": "https://lira.gal/escola/",
-      "displayName": "Escola de Música da Lira de Ribadavia",
-      "representativeQueries": [
-        "Escola de música Mestre Veneroni",
-        "Escola de música en Ribadavia",
-        "Clases de música e instrumentos na Lira de Ribadavia"
-      ]
-    },
-    {
-      "id": "urn:air:lira.gal:lira-info:skill",
-      "type": "text/markdown",
+      "identifier": "urn:air:lira.gal:lira-info:skill",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://lira.gal/.well-known/agent-skills/lira-info/SKILL.md",
-      "displayName": "Lira de Ribadavia Agent Skill",
+      "displayName": "Lira de Ribadavia — Información e contacto",
       "representativeQueries": [
         "Información estruturada sobre A Lira de Ribadavia",
-        "Páxinas e contacto de lira.gal"
-      ]
-    },
-    {
-      "id": "urn:air:lira.gal:api-catalog:linkset",
-      "type": "application/linkset+json",
-      "url": "https://lira.gal/.well-known/api-catalog",
-      "displayName": "API Catalog (RFC 9727)",
-      "representativeQueries": [
-        "Catálogo de recursos e documentación de lira.gal",
-        "RFC 9727 linkset de lira.gal"
+        "Escola de música Mestre Veneroni",
+        "Como facerse socio ou contactar coa Lira de Ribadavia"
       ]
     }
   ]
