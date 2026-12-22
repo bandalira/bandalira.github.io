@@ -1,0 +1,30 @@
+# A Lira de Ribadavia
+
+> Banda de música popular e asociación cultural fundada en 1840 en Ribadavia (Ourense, Galicia, España), dedicada á actividade musical e á formación a través da Escola de Música Mestre Veneroni.
+
+## Páxinas principais
+
+- [Inicio](https://lira.gal/): Presentación da banda, formulario para facerse socio ou colaborar e datos de doazón.
+- [Escola de Música Mestre Veneroni](https://lira.gal/escola/): Información sobre a escola de música e a formación musical en Ribadavia.
+- [Historia](https://lira.gal/historia/): Historia da Banda de Música A Lira de Ribadavia dende 1840.
+
+## Recursos para axentes
+
+- [ARD / AI Catalog](https://lira.gal/.well-known/ai-catalog.json): Manifesto de descubrimento de recursos agénticos.
+- [Agent Skills Index](https://lira.gal/.well-known/agent-skills/index.json): Índice de habilidades para axentes.
+- [Lira Info Skill](https://lira.gal/.well-known/agent-skills/lira-info/SKILL.md): Resumo estruturado da banda e contacto.
+- [API Catalog](https://lira.gal/.well-known/api-catalog): Catálogo RFC 9727.
+- [Sitemap](https://lira.gal/sitemap.xml): Mapa do sitio web.
+
+## Contacto
+
+- Enderezo: Rúa Redondela, s/n, 32400 Ribadavia, Ourense, España
+- Correo: banda@lira.gal
+- Teléfono / WhatsApp: +34 626 658 976
+- Redes sociais: [Instagram](https://www.instagram.com/bandalira/), [Facebook](https://www.facebook.com/LiraRibadavia), [YouTube](https://www.youtube.com/@LiraRibadavia)
+
+## Información legal
+
+- [Aviso Legal](https://lira.gal/aviso-legal/)
+- [Política de Privacidade](https://lira.gal/politica-privacidade/)
+- [Política de Cookies](https://lira.gal/politica-cookies/)
