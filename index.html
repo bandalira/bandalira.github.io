@@ -978,6 +978,48 @@ sitemapChangefreq: "weekly"
       });
     }
 
+    // Marcar no navbar a sección visible ao facer scroll no index
+    (function initNavbarScrollSpy() {
+      const navLinks = Array.from(document.querySelectorAll('.navbar-nav .nav-link'));
+      const trackedSections = ['inicio', 'banda', 'eventos', 'escola', 'socios', 'legal', 'contacto']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      if (navLinks.length === 0 || trackedSections.length === 0 || !('IntersectionObserver' in window)) return;
+
+      function setActiveLink(sectionId) {
+        const targetHref = sectionId === 'escola' ? '/escola/' : `#${sectionId}`;
+        navLinks.forEach((link) => {
+          const isActive = link.getAttribute('href') === targetHref;
+          link.classList.toggle('active', isActive);
+          if (isActive) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      const spyObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveLink(entry.target.id);
+            }
+          });
+        },
+        { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+      );
+
+      trackedSections.forEach((el) => spyObserver.observe(el));
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY < 80) {
+          setActiveLink('inicio');
+        }
+      }, { passive: true });
+    })();
+
     // Filtrar eventos pasados no cliente usando a hora actual en Europe/Madrid
     (function refreshUpcomingEvents() {
       const dataEl = document.getElementById('upcoming-events-data');
