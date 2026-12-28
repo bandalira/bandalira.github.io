@@ -527,6 +527,43 @@ sitemapChangefreq: "weekly"
       color: var(--secondary);
       margin-right: 4px;
     }
+
+    .event-details-btn {
+      margin-top: 10px;
+      padding: 3px 10px;
+      font-size: 0.82rem;
+    }
+
+    .event-details-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .event-description {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text);
+      white-space: pre-line;
+      margin-bottom: 10px;
+    }
+
+    .event-attachment-img {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .event-attachment-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
   </style>
   {% include "sponsors-styles.njk" %}
 </head>
@@ -614,6 +651,32 @@ sitemapChangefreq: "weekly"
                   <p class="event-location">
                     <i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ ev.location }}
                   </p>
+                  {% endif %}
+                  {% if ev.description or (ev.attachments and ev.attachments.length > 0) %}
+                  <button class="btn btn-sm btn-outline-secondary event-details-btn" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#event-details-{{ loop.index }}"
+                    aria-expanded="false" aria-controls="event-details-{{ loop.index }}">
+                    Máis información
+                  </button>
+                  <div id="event-details-{{ loop.index }}" class="collapse event-details-box">
+                    {% if ev.description %}
+                    <p class="event-description">{{ ev.description }}</p>
+                    {% endif %}
+                    {% if ev.attachments and ev.attachments.length > 0 %}
+                      {% for att in ev.attachments %}
+                      <div class="mb-2">
+                        {% if att.previewUrl %}
+                        <a href="{{ att.url }}" target="_blank" rel="noopener noreferrer">
+                          <img src="{{ att.previewUrl }}" alt="{{ ev.title }} — {{ att.filename }}" class="event-attachment-img" loading="lazy">
+                        </a>
+                        {% endif %}
+                        <a href="{{ att.url }}" target="_blank" rel="noopener noreferrer" class="event-attachment-link">
+                          <i class="fa-solid fa-paperclip me-1" aria-hidden="true"></i>{{ att.filename }}
+                        </a>
+                      </div>
+                      {% endfor %}
+                    {% endif %}
+                  </div>
                   {% endif %}
                 </div>
               </article>
@@ -963,7 +1026,7 @@ sitemapChangefreq: "weekly"
         return;
       }
 
-      const cards = active.map((ev) => {
+      const cards = active.map((ev, index) => {
         const article = document.createElement('article');
         article.className = 'event-item';
 
@@ -1009,6 +1072,68 @@ sitemapChangefreq: "weekly"
           icon.setAttribute('aria-hidden', 'true');
           loc.append(icon, document.createTextNode(ev.location));
           body.append(loc);
+        }
+
+        const hasAttachments = Array.isArray(ev.attachments) && ev.attachments.length > 0;
+        if (ev.description || hasAttachments) {
+          const collapseId = `event-details-${index + 1}`;
+          const btn = document.createElement('button');
+          btn.className = 'btn btn-sm btn-outline-secondary event-details-btn';
+          btn.type = 'button';
+          btn.setAttribute('data-bs-toggle', 'collapse');
+          btn.setAttribute('data-bs-target', `#${collapseId}`);
+          btn.setAttribute('aria-expanded', 'false');
+          btn.setAttribute('aria-controls', collapseId);
+          btn.textContent = 'Máis información';
+
+          const detailsBox = document.createElement('div');
+          detailsBox.id = collapseId;
+          detailsBox.className = 'collapse event-details-box';
+
+          if (ev.description) {
+            const desc = document.createElement('p');
+            desc.className = 'event-description';
+            desc.textContent = ev.description;
+            detailsBox.append(desc);
+          }
+
+          if (hasAttachments) {
+            ev.attachments.forEach((att) => {
+              const attWrap = document.createElement('div');
+              attWrap.className = 'mb-2';
+
+              if (att.previewUrl) {
+                const imgLink = document.createElement('a');
+                imgLink.href = att.url;
+                imgLink.target = '_blank';
+                imgLink.rel = 'noopener noreferrer';
+
+                const img = document.createElement('img');
+                img.src = att.previewUrl;
+                img.alt = `${ev.title} — ${att.filename}`;
+                img.className = 'event-attachment-img';
+                img.loading = 'lazy';
+                imgLink.append(img);
+                attWrap.append(imgLink);
+              }
+
+              const docLink = document.createElement('a');
+              docLink.href = att.url;
+              docLink.target = '_blank';
+              docLink.rel = 'noopener noreferrer';
+              docLink.className = 'event-attachment-link';
+
+              const clipIcon = document.createElement('i');
+              clipIcon.className = 'fa-solid fa-paperclip me-1';
+              clipIcon.setAttribute('aria-hidden', 'true');
+              docLink.append(clipIcon, document.createTextNode(att.filename));
+
+              attWrap.append(docLink);
+              detailsBox.append(attWrap);
+            });
+          }
+
+          body.append(btn, detailsBox);
         }
 
         article.append(badge, body);

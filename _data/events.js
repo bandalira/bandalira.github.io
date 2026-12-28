@@ -22,6 +22,54 @@ function unescapeIcsText(value = "") {
     .trim();
 }
 
+function unescapeIcsDescription(value = "") {
+  return value
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/p>/gi, "\n\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\\n/gi, "\n")
+    .replace(/\\,/g, ",")
+    .replace(/\\;/g, ";")
+    .replace(/\\\\/g, "\\")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+function parseAttachProperty(keyPart, valPart) {
+  const url = valPart.trim();
+  if (!url) return null;
+
+  const params = {};
+  for (const segment of keyPart.split(";").slice(1)) {
+    const eqIdx = segment.indexOf("=");
+    if (eqIdx !== -1) {
+      params[segment.slice(0, eqIdx).toUpperCase()] = segment.slice(eqIdx + 1).trim();
+    }
+  }
+
+  const mimeType = (params.FMTTYPE || "").toLowerCase();
+  const filename = unescapeIcsText(params.FILENAME || "Documento adxunto");
+  const isImage = mimeType.startsWith("image/");
+
+  let previewUrl = null;
+  if (isImage) {
+    const driveMatch = url.match(/(?:[?&]id=|\/file\/d\/)([a-zA-Z0-9_-]+)/);
+    if (driveMatch) {
+      previewUrl = `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w800`;
+    } else {
+      previewUrl = url;
+    }
+  }
+
+  return {
+    url,
+    filename,
+    mimeType,
+    isImage,
+    previewUrl,
+  };
+}
+
 function getMadridTodayIso(now = new Date()) {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: TIME_ZONE,
@@ -148,6 +196,7 @@ function parseIcsEvents(icsText, calendar) {
     const body = block.split("END:VEVENT")[0];
     const lines = body.split(/\r?\n/);
     const props = {};
+    const attachments = [];
 
     for (const line of lines) {
       const colonIdx = line.indexOf(":");
@@ -155,7 +204,10 @@ function parseIcsEvents(icsText, calendar) {
       const keyPart = line.slice(0, colonIdx);
       const valPart = line.slice(colonIdx + 1);
       const baseKey = keyPart.split(";")[0].toUpperCase();
-      if (!props[baseKey]) {
+      if (baseKey === "ATTACH") {
+        const parsedAttach = parseAttachProperty(keyPart, valPart);
+        if (parsedAttach) attachments.push(parsedAttach);
+      } else if (!props[baseKey]) {
         props[baseKey] = valPart;
       }
     }
@@ -170,12 +222,15 @@ function parseIcsEvents(icsText, calendar) {
 
     const parsedEnd = parseIcsDate(props.DTEND);
     const location = unescapeIcsText(props.LOCATION || "");
+    const description = unescapeIcsDescription(props.DESCRIPTION || "");
     const display = formatEventDisplay(parsedStart);
 
     events.push({
       id: unescapeIcsText(props.UID || `${calendar.id}-${parsedStart.date.toISOString()}`),
       title,
       location,
+      description,
+      attachments,
       sourceId: calendar.id,
       sourceLabel: calendar.label,
       allDay: parsedStart.allDay,
