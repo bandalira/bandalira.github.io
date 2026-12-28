@@ -981,7 +981,7 @@ sitemapChangefreq: "weekly"
     // Marcar no navbar a sección visible ao facer scroll no index
     (function initNavbarScrollSpy() {
       const navLinks = Array.from(document.querySelectorAll('.navbar-nav .nav-link'));
-      const trackedSections = ['inicio', 'banda', 'eventos', 'escola', 'socios', 'legal', 'contacto']
+      const trackedSections = ['banda', 'eventos', 'escola', 'socios', 'legal', 'contacto']
         .map((id) => document.getElementById(id))
         .filter(Boolean);
 
@@ -1008,14 +1008,14 @@ sitemapChangefreq: "weekly"
             }
           });
         },
-        { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+        { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
       );
 
       trackedSections.forEach((el) => spyObserver.observe(el));
 
       window.addEventListener('scroll', () => {
-        if (window.scrollY < 80) {
-          setActiveLink('inicio');
+        if (window.scrollY < 120) {
+          setActiveLink('banda');
         }
       }, { passive: true });
     })();
