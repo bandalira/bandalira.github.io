@@ -213,6 +213,24 @@ sitemapChangefreq: "monthly"
       opacity: 0.9;
     }
 
+    .accordion-header {
+      border-left: none;
+      padding-left: 0;
+      margin: 0;
+      opacity: 1;
+    }
+
+    .accordion-button:not(.collapsed) {
+      background-color: var(--bg-soft);
+      color: var(--primary);
+      box-shadow: inset 0 -1px 0 var(--border);
+    }
+
+    .accordion-button:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 0.2rem rgba(201, 162, 39, 0.25);
+    }
+
     section[id] {
       scroll-margin-top: 96px;
     }
@@ -519,6 +537,7 @@ sitemapChangefreq: "monthly"
                 <li><a href="#sobre">Sobre a Escola</a></li>
                 <li><a href="#materias">Materias e Instrumentos</a></li>
                 <li><a href="#obxectivos">Obxectivos Formativos</a></li>
+                <li><a href="#preguntas-frecuentes">Preguntas Frecuentes</a></li>
                 <li><a href="#inscricion">Inscrición e Matrícula</a></li>
                 <li><a href="#normativa">Normativa e Cotas</a></li>
               </ul>
@@ -571,10 +590,10 @@ sitemapChangefreq: "monthly"
                   <h4>Especialidades instrumentais</h4>
                   <p>Ofrecemos ensino dunha ampla variedade de instrumentos:</p>
                   <ul class="icon-list">
-                    <li><i class="fa-solid fa-wind"></i> <strong>Vento madeira</strong>: frauta travesa, clarinete,
-                      saxofón.</li>
+                    <li><i class="fa-solid fa-wind"></i> <strong>Vento madeira</strong>: óboe, frauta travesa, clarinete
+                      e saxofón.</li>
                     <li><i class="fa-solid fa-bullhorn"></i> <strong>Vento metal</strong>: trompeta, trompa, trombón,
-                      bombardino, tuba.</li>
+                      bombardino e tuba.</li>
                     <li><i class="fa-solid fa-drum"></i> <strong>Percusión</strong>: caixa, batería, timbais e percusión
                       clásica.</li>
                   </ul>
@@ -591,11 +610,97 @@ sitemapChangefreq: "monthly"
                   aprendizaxe de calidade, tanto para afeccionados coma para quen prepare o acceso a ensinanzas oficiais
                   de Conservatorio.</li>
                 <li><i class="fa-solid fa-people-group"></i> <strong>Integración nas agrupacións</strong>: a finalidade
-                  pedagóxica da escola é formar músicos capaces de integrarse progresivamente na <strong>Banda Infantil
-                    Luís Costa</strong> e, posteriormente, na <strong>Banda de Música A Lira de Ribadavia</strong>.</li>
-                <li><i class="fa-solid fa-heart"></i> <strong>Valores asociativos</strong>: fomentar o compañeirismo, o
-                  compromiso, a responsabilidade e o amor pola cultura popular a través da música en grupo.</li>
+                  pedagóxica da escola é formar músicos capaces de integrarse progresivamente na <strong>Banda Luís
+                    Costa</strong> (agrupación de iniciación) e, posteriormente, na <strong>Banda de Música A Lira de
+                    Ribadavia</strong>.</li>
+                <li><i class="fa-solid fa-heart"></i> <strong>Valores asociativos e familias</strong>: fomentar o
+                  compañeirismo, o compromiso e o amor pola cultura popular. Non fai falta saber música para acompañar
+                  os rapaces e rapazas neste proceso: o apoio das familias desde a casa e a súa participación na vida
+                  da asociación son fundamentais.</li>
               </ul>
+
+              <div class="info-badge mt-4">
+                <p class="mb-2"><strong>Dúas etapas, portas abertas:</strong> aínda que moitos músicos se forman na
+                  Escola Mestre Veneroni, tamén poden incorporarse persoas procedentes de conservatorios, outras escolas
+                  ou outras vías.</p>
+                <p class="mb-0">Na <strong>Banda Luís Costa</strong> abonda con nocións básicas do instrumento para
+                  tocar melodías sinxelas en ensaios didácticos e concertos escolares ou encontros. O paso á <strong>Lira
+                    de Ribadavia</strong> prodúcese cando se acada maior madurez musical e técnica para afrontar
+                  concertos, pasarrúas, procesións e certames.</p>
+              </div>
+            </section>
+
+            <section id="preguntas-frecuentes" tabindex="-1">
+              <h2>Preguntas frecuentes</h2>
+              <div class="accordion mt-3" id="escola-faq">
+                <div class="accordion-item">
+                  <h3 class="accordion-header" id="faq-heading-1">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#faq-collapse-1" aria-expanded="false" aria-controls="faq-collapse-1">
+                      Fai falta estudar na Escola Mestre Veneroni para tocar na banda?
+                    </button>
+                  </h3>
+                  <div id="faq-collapse-1" class="accordion-collapse collapse" aria-labelledby="faq-heading-1"
+                    data-bs-parent="#escola-faq">
+                    <div class="accordion-body">
+                      Non é imprescindible. A maioría do alumnado fórmase na nosa escola, pero tamén poden incorporarse
+                      tanto á Banda Luís Costa coma á Lira persoas que estuden nun conservatorio, noutra escola ou por
+                      outras vías.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header" id="faq-heading-2">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#faq-collapse-2" aria-expanded="false" aria-controls="faq-collapse-2">
+                      Que nivel se necesita para entrar na Banda Luís Costa?
+                    </button>
+                  </h3>
+                  <div id="faq-collapse-2" class="accordion-collapse collapse" aria-labelledby="faq-heading-2"
+                    data-bs-parent="#escola-faq">
+                    <div class="accordion-body">
+                      Abonda con ter unhas nocións básicas do instrumento que permitan tocar melodías sinxelas en grupo.
+                      Os ensaios teñen un carácter pausado e didáctico para coller soltura, seguir a dirección e
+                      acostumarse a tocar en conxunto.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header" id="faq-heading-3">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#faq-collapse-3" aria-expanded="false" aria-controls="faq-collapse-3">
+                      Cando se empezan a facer actuacións en público?
+                    </button>
+                  </h3>
+                  <div id="faq-collapse-3" class="accordion-collapse collapse" aria-labelledby="faq-heading-3"
+                    data-bs-parent="#escola-faq">
+                    <div class="accordion-body">
+                      Non hai un prazo fixo: a incorporación é progresiva e o profesorado e a dirección indican cando é
+                      o momento adecuado. Na Luís Costa comezase con concertos didácticos e encontros de bandas
+                      infantís; na Lira, a participación vaise ampliando de xeito gradual.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header" id="faq-heading-4">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#faq-collapse-4" aria-expanded="false" aria-controls="faq-collapse-4">
+                      Que pasa se non teño instrumento propio?
+                    </button>
+                  </h3>
+                  <div id="faq-collapse-4" class="accordion-collapse collapse" aria-labelledby="faq-heading-4"
+                    data-bs-parent="#escola-faq">
+                    <div class="accordion-body">
+                      A asociación dispón de instrumentos para ceder segundo a dispoñibilidade. Cando se cede un
+                      instrumento ou material da entidade, o músico e a súa familia comprométense a coidalo, mantelo en
+                      bo estado e devolvelo cando corresponda.
+                    </div>
+                  </div>
+                </div>
+              </div>
             </section>
 
             <section id="inscricion" tabindex="-1">
