@@ -231,6 +231,11 @@ sitemapChangefreq: "weekly"
       font-weight: 600;
     }
 
+    .navbar-dark .navbar-nav .nav-link.active {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
     header {
       background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('/imaxe.jpg');
       background-size: cover;
@@ -239,6 +244,10 @@ sitemapChangefreq: "weekly"
       padding: 110px 0;
       text-align: center;
       border-bottom: 4px solid var(--secondary);
+    }
+
+    header .lead {
+      margin-bottom: 0;
     }
 
     section {
@@ -577,28 +586,7 @@ sitemapChangefreq: "weekly"
 
   <a class="skip-link" href="#main-content">Saltar ao contido principal</a>
 
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-      <a class="navbar-brand" href="#inicio">A Lira de Ribadavia</a>
-
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav"
-        aria-expanded="false" aria-label="Abrir ou pechar o menú de navegación">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="nav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
-          <li class="nav-item"><a class="nav-link" href="#banda">Banda</a></li>
-          <li class="nav-item"><a class="nav-link" href="#eventos">Eventos</a></li>
-          <li class="nav-item"><a class="nav-link" href="#escola">Escola</a></li>
-          <li class="nav-item"><a class="nav-link" href="#socios">Asociarse</a></li>
-          <li class="nav-item"><a class="nav-link" href="#legal">Asociación</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+  {% include "navbar.njk" %}
 
   <header id="inicio">
     <div class="container">

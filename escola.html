@@ -138,6 +138,11 @@ sitemapChangefreq: "monthly"
       font-weight: 600;
     }
 
+    .navbar-dark .navbar-nav .nav-link.active {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
     header {
       background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('/imaxe.jpg');
       background-size: cover;
@@ -148,10 +153,8 @@ sitemapChangefreq: "monthly"
       border-bottom: 4px solid var(--secondary);
     }
 
-    .lead {
-      font-size: 1.25rem;
-      font-weight: 300;
-      margin-bottom: 20px;
+    header .lead {
+      margin-bottom: 0;
     }
 
     section {
@@ -495,25 +498,7 @@ sitemapChangefreq: "monthly"
 
   <a class="skip-link" href="#inicio">Saltar ao contido</a>
 
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-      <a class="navbar-brand" href="/">A Lira de Ribadavia</a>
-      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="nav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
-          <li class="nav-item"><a class="nav-link" href="/#banda">Banda</a></li>
-          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#inicio">Escola</a></li>
-          <li class="nav-item"><a class="nav-link" href="/#socios">Asociarse</a></li>
-          <li class="nav-item"><a class="nav-link" href="/#legal">Asociación</a></li>
-          <li class="nav-item"><a class="nav-link" href="/#contacto">Contacto</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+  {% include "navbar.njk" %}
 
   <header id="inicio">
     <div class="container">
@@ -920,6 +905,7 @@ sitemapChangefreq: "monthly"
     });
 
     // Active link highlight on scroll
+    const tocToggleLabel = tocToggle.querySelector("span");
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach(entry => {
@@ -931,6 +917,9 @@ sitemapChangefreq: "monthly"
             const isActive = link.getAttribute("href") === "#" + id;
             link.classList.toggle("active", isActive);
             link.setAttribute("aria-current", isActive ? "true" : "false");
+            if (isActive && tocToggleLabel) {
+              tocToggleLabel.textContent = "Índice · " + link.textContent.trim();
+            }
           });
         });
       },
@@ -979,24 +968,16 @@ sitemapChangefreq: "monthly"
       if (!mobileQuery.matches) {
         tocWrapper.classList.remove("visible");
         closeToc();
-        lastScroll = window.pageYOffset;
         return;
       }
 
       const currentScroll = window.pageYOffset;
-      const scrollDelta = currentScroll - lastScroll;
-
-      if (currentScroll <= 0) {
-        setTocVisible(false);
-        closeToc();
-      } else if (scrollDelta < -6) {
+      if (currentScroll > 140) {
         setTocVisible(true);
-      } else if (scrollDelta > 6) {
+      } else {
         setTocVisible(false);
         closeToc();
       }
-
-      lastScroll = currentScroll;
     }
 
     updateTop();
